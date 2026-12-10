@@ -5,10 +5,11 @@ Serves interactive single-page web UI, REST API endpoints, and handles calculati
 
 import os
 from typing import Dict, Any
-from fastapi import FastAPI, Request, HTTPException
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi import FastAPI, Request, HTTPException, Response
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from pydantic import BaseModel
 
 from config import (
     EMISSION_FACTORS,
@@ -22,6 +23,14 @@ from config import (
 )
 from calculator import CommuterInput, compute_carbon_estimate
 from ml_engine import ml_engine
+from auth import (
+    SESSION_COOKIE_NAME,
+    SESSION_TTL_SECONDS,
+    create_user,
+    authenticate_user,
+    create_session_token,
+    get_current_user,
+)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -36,13 +45,37 @@ app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), na
 templates = Jinja2Templates(directory=os.path.join(BASE_DIR, "templates"))
 
 
+class RegisterPayload(BaseModel):
+    full_name: str
+    email: str
+    password: str
+
+
+class LoginPayload(BaseModel):
+    email: str
+    password: str
+
+
+def _set_session_cookie(response: Response, token: str) -> None:
+    response.set_cookie(
+        key=SESSION_COOKIE_NAME,
+        value=token,
+        max_age=SESSION_TTL_SECONDS,
+        httponly=True,
+        samesite="lax",
+        path="/",
+    )
+
+
 @app.get("/", response_class=HTMLResponse)
 async def serve_index(request: Request):
     """Renders the main single-page application."""
+    user = get_current_user(request)
     return templates.TemplateResponse(
         request=request,
         name="index.html",
         context={
+            "user": user,
             "modes": MODE_METADATA,
             "presets": DEMO_PRESETS,
             "grid_factor": GRID_EMISSION_FACTOR_KWH,
@@ -50,6 +83,71 @@ async def serve_index(request: Request):
             "india_avg": INDIA_NATIONAL_MONTHLY_BENCHMARK,
         }
     )
+
+
+@app.get("/login", response_class=HTMLResponse)
+async def serve_login(request: Request):
+    """Renders the sign-in / registration page."""
+    if get_current_user(request):
+        return RedirectResponse(url="/", status_code=302)
+    return templates.TemplateResponse(
+        request=request,
+        name="login.html",
+        context={"initial_tab": "login"},
+    )
+
+
+@app.get("/register", response_class=HTMLResponse)
+async def serve_register(request: Request):
+    """Renders the registration tab of the authentication page."""
+    if get_current_user(request):
+        return RedirectResponse(url="/", status_code=302)
+    return templates.TemplateResponse(
+        request=request,
+        name="login.html",
+        context={"initial_tab": "register"},
+    )
+
+
+@app.post("/api/auth/register", response_class=JSONResponse)
+async def api_register(payload: RegisterPayload, response: Response) -> Dict[str, Any]:
+    """Creates a new user account and signs them in."""
+    try:
+        user = create_user(payload.full_name, payload.email, payload.password)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+    token = create_session_token(user)
+    _set_session_cookie(response, token)
+    return {"status": "success", "user": user}
+
+
+@app.post("/api/auth/login", response_class=JSONResponse)
+async def api_login(payload: LoginPayload, response: Response) -> Dict[str, Any]:
+    """Authenticates credentials and issues an HTTP-only session cookie."""
+    user = authenticate_user(payload.email, payload.password)
+    if not user:
+        raise HTTPException(status_code=401, detail="Invalid email or password.")
+
+    token = create_session_token(user)
+    _set_session_cookie(response, token)
+    return {"status": "success", "user": user}
+
+
+@app.post("/api/auth/logout", response_class=JSONResponse)
+async def api_logout(response: Response) -> Dict[str, Any]:
+    """Clears the active session cookie."""
+    response.delete_cookie(key=SESSION_COOKIE_NAME, path="/")
+    return {"status": "success"}
+
+
+@app.get("/api/auth/me", response_class=JSONResponse)
+async def api_current_user(request: Request) -> Dict[str, Any]:
+    """Returns the currently authenticated user, or authenticated=False."""
+    user = get_current_user(request)
+    if not user:
+        return {"authenticated": False, "user": None}
+    return {"authenticated": True, "user": user}
 
 
 @app.get("/api/config", response_class=JSONResponse)

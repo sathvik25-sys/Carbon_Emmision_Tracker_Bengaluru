@@ -1,0 +1,468 @@
+% !TEX program = pdflatex
+% ==============================================================================
+% BMS Institute of Technology & Management - BAIP508: EVS Project Review 2
+% Project: Machine Learning for Carbon Emission Estimation of Daily Activities
+% Compile in Overleaf using pdfLaTeX (16:9 Widescreen Beamer)
+% ==============================================================================
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+% ==============================================================================
+% BMSIT&M Color Palette (Matched to Department PPT Template)
+% ==============================================================================
+\definecolor{bmsnavy}{RGB}{23, 46, 90}
+\definecolor{bmsblue}{RGB}{59, 139, 184}
+\definecolor{bmsgrey}{RGB}{148, 156, 165}
+\definecolor{bmsred}{RGB}{185, 28, 28}
+\definecolor{bmsdark}{RGB}{30, 41, 59}
+\definecolor{bmslight}{RGB}{241, 245, 249}
+\definecolor{bmsrowalt}{RGB}{245, 248, 252}
+
+% SDG Official Colors
+\definecolor{sdg7}{RGB}{252, 195, 11}
+\definecolor{sdg11}{RGB}{253, 157, 36}
+\definecolor{sdg12}{RGB}{191, 139, 46}
+\definecolor{sdg13}{RGB}{63, 126, 68}
+
+% ==============================================================================
+% Beamer Theme & Layout Configuration
+% ==============================================================================
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=20pt, text margin right=20pt}
+
+% Square blue bullets matching the PPT format
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\textcolor{bmsblue}{\rule{1.05ex}{1.05ex}}}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.2ex}{\textcolor{bmsnavy}{\rule{0.75ex}{0.75ex}}}}
+\setlength{\leftmargini}{16pt}
+\setlength{\leftmarginii}{14pt}
+
+% Helper macro for the 3-segment top stripe (94% of paperwidth, centered)
+\newcommand{\bmstopstripe}{%
+  \begin{tikzpicture}
+    \fill[bmsnavy] (0,0) rectangle (0.305\paperwidth, 0.11cm);
+    \fill[bmsblue] (0.315\paperwidth,0) rectangle (0.620\paperwidth, 0.11cm);
+    \fill[bmsgrey] (0.630\paperwidth,0) rectangle (0.935\paperwidth, 0.11cm);
+  \end{tikzpicture}%
+}
+
+% Frame Title Template (3-color stripe + Solid Navy Banner)
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \vspace*{5pt}%
+  \hspace*{-20pt}%
+  \makebox[\paperwidth][c]{%
+    \begin{minipage}{0.935\paperwidth}
+      \bmstopstripe\\[3pt]
+      \colorbox{bmsnavy}{%
+        \parbox[c][0.92cm][c]{\dimexpr0.935\paperwidth-2\fboxsep\relax}{%
+          \hspace{6pt}{\fontsize{21}{24}\selectfont\sffamily\color{white}\insertframetitle}%
+        }%
+      }%
+    \end{minipage}%
+  }%
+  \vspace*{5pt}%
+}
+
+% Footer Template (Solid Navy Bar: Department of AI&ML)
+\setbeamertemplate{footline}{%
+  \ifnum\thepage>1
+  \makebox[\paperwidth][c]{%
+    \colorbox{bmsnavy}{%
+      \parbox[c][0.42cm][c]{\dimexpr0.935\paperwidth-2\fboxsep\relax}{%
+        \centering\color{white}\sffamily\bfseries\fontsize{9.5}{11}\selectfont
+        D e p a r t m e n t \ \ o f \ \ A I \& M L%
+      }%
+    }%
+  }%
+  \vspace*{5pt}%
+  \fi
+}
+
+% ==============================================================================
+% Document Start
+% ==============================================================================
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% SLIDE 1: TITLE SLIDE
+% ------------------------------------------------------------------------------
+\begin{frame}[plain]
+  \vspace*{-6pt}
+  % Institution Header Row
+  \noindent\begin{tabularx}{\textwidth}{@{}m{2.1cm}>{\centering\arraybackslash}X m{2.1cm}@{}}
+    \IfFileExists{bms_logo.png}{%
+      \includegraphics[height=1.75cm]{bms_logo.png}%
+    }{%
+      \begin{tikzpicture}
+        \draw[bmsnavy, thick, rounded corners=4pt] (0,0) rectangle (1.75,1.75);
+        \node[align=center, font=\scriptsize\bfseries, text=bmsnavy] at (0.875,0.875) {BMSIT\&M\\Logo};
+      \end{tikzpicture}%
+    }
+    &
+    {\sffamily\bfseries\fontsize{13}{16}\selectfont\color{bmsnavy}
+      BMS INSTITUTE OF TECHNOLOGY \& MANAGEMENT}\\[2pt]
+    {\sffamily\bfseries\fontsize{9.5}{12}\selectfont\color{bmsdark}
+      (Autonomous Institution Under VTU)}\\[2pt]
+    \rule{8.2cm}{0.8pt}\\[2pt]
+    {\sffamily\bfseries\fontsize{9}{11}\selectfont\color{bmsred}
+      Yelahanka, Bengaluru - 560119}
+    &
+    \IfFileExists{bms_25yrs.png}{%
+      \includegraphics[height=1.75cm]{bms_25yrs.png}%
+    }{%
+      \begin{tikzpicture}
+        \draw[bmsblue, thick, rounded corners=4pt] (0,0) rectangle (1.75,1.75);
+        \node[align=center, font=\scriptsize\bfseries, text=bmsnavy] at (0.875,0.875) {25 Years\\Badge};
+      \end{tikzpicture}%
+    }
+  \end{tabularx}
+
+  \vspace{4pt}
+  \centering
+  \bmstopstripe\\[3pt]
+  \colorbox{bmsnavy}{%
+    \parbox[c][0.80cm][c]{\dimexpr0.935\paperwidth-2\fboxsep\relax}{%
+      \centering\fontsize{18}{22}\selectfont\color{white}\rmfamily BAIP508: EVS Project Review 2%
+    }%
+  }
+
+  \vspace{11pt}
+  {\fontsize{14.5}{19}\selectfont\rmfamily\color{bmsdark}
+    \textbf{Title:} \underline{\textbf{Machine Learning for Carbon Emission Estimation of Daily Activities in Bengaluru}}}
+
+  \vspace{13pt}
+  {\sffamily\bfseries\fontsize{11}{13}\selectfont Presented By}\\[7pt]
+
+  \begin{tabular}{p{5.6cm} l}
+    \textbf{1. [Student Name 1 / Sathvik]} & \textbf{USN: 1BY25AI\_\_\_} \\[4pt]
+    \textbf{2. [Student Name 2]} & \textbf{USN: 1BY25AI\_\_\_} \\[4pt]
+    \textbf{3. [Student Name 3]} & \textbf{USN: 1BY25AI\_\_\_} \\
+  \end{tabular}
+
+  \vspace{12pt}
+  {\sffamily\bfseries\fontsize{11}{13}\selectfont Under the guidance of}\\[5pt]
+  {\sffamily\bfseries\fontsize{10.5}{13}\selectfont\color{bmsnavy} [Guide Name]}\\[2pt]
+  {\sffamily\fontsize{9.5}{12}\selectfont\color{bmsdark} [Designation], Department of AI\&ML}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 2: CONTENT
+% ------------------------------------------------------------------------------
+\begin{frame}{CONTENT}
+  \vspace{6pt}
+  {\sffamily\bfseries\fontsize{13}{20}\selectfont
+  \begin{itemize}
+    \itemsep5pt
+    \item Introduction
+    \item Literature Survey
+    \item Problem Statement and Objectives
+    \item Proposed Methodology
+    \item Implementation
+    \item Result and Discussions
+    \item Conclusion
+    \item SDG Mapping
+    \item References
+  \end{itemize}}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 3: INTRODUCTION
+% ------------------------------------------------------------------------------
+\begin{frame}{INTRODUCTION}
+  \vspace{4pt}
+  {\sffamily\fontsize{11}{16}\selectfont
+  \begin{itemize}
+    \itemsep10pt
+    \item \textbf{Project Overview:} A full-stack, machine-learning-powered web prototype that estimates an individual's daily and monthly carbon footprint ($\text{kg CO}_2\text{e}$) from urban commuting and household electricity usage in \textbf{Bengaluru}.
+    \item \textbf{Domain:} Environmental Informatics, Urban Sustainability, and Applied Machine Learning.
+    \item \textbf{Purpose:} Converts daily transit patterns and monthly BESCOM electricity units into an itemized, printable \textbf{``Carbon Receipt''} alongside interactive \textbf{``What-If'' mode-shift comparisons} (e.g., Namma Metro, BMTC bus, carpooling, EV two-wheeler).
+    \item \textbf{Motivation:}
+      \begin{itemize}
+        \itemsep5pt
+        \item Severe Bengaluru peak-hour congestion (e.g., Silk Board, Outer Ring Road) causes stop-and-go idling that sharply inflates real-world tailpipe emissions.
+        \item Citizens lack localized calculators combining \textbf{Karnataka grid intensity (CEA/BESCOM)}, \textbf{Indian vehicle standards (ARAI)}, and \textbf{traffic/age penalties}.
+      \end{itemize}
+  \end{itemize}}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 4: LITERATURE SURVEY - LIMITATIONS OF THE EXISTING SYSTEM
+% ------------------------------------------------------------------------------
+\begin{frame}{LITERATURE SURVEY}
+  \vspace{-2pt}
+  {\sffamily\bfseries\fontsize{11.5}{14}\selectfont - Limitations of the existing system}
+  \vspace{8pt}
+
+  \renewcommand{\arraystretch}{1.42}
+  {\sffamily\fontsize{9.5}{12.5}\selectfont
+  \begin{tabularx}{\textwidth}{|>{\bfseries}p{3.6cm}|p{3.9cm}|X|}
+    \hline
+    \rowcolor{bmsnavy}
+    \color{white} Existing Approach & \color{white}\textbf{Methodology Used} & \color{white}\textbf{Major Limitations \& Research Gaps} \\
+    \hline
+    Generic Global Calculators & Static US/EU/global average emission factors per km or kWh & Inaccurate for India; ignores \textbf{BESCOM Southern Grid mix}, two-wheelers, auto-rickshaws, and Namma Metro. \\
+    \hline
+    \rowcolor{bmsrowalt}
+    Static Tier-1 Spreadsheets & Linear multiplication ($\text{Distance} \times \text{Base Factor}$) & Ignores \textbf{Bengaluru rush-hour congestion idling} (+15\% to +35\%) and \textbf{vehicle age wear} (BS3/BS4 vs.\ BS6). \\
+    \hline
+    Standalone Utility / Fuel Apps & Tracks only electricity bills or only single-trip fuel logs & No unified monthly footprint; fails to compute \textbf{per-capita shared electricity} ($\text{kWh} \div \text{Household Members}$). \\
+    \hline
+    \rowcolor{bmsrowalt}
+    Black-Box ML Estimators & Purely statistical regression without transparent domain factors & Lacks itemized factor breakdown, provides no What-If transit alternatives, and fails without a deterministic fallback. \\
+    \hline
+  \end{tabularx}}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 5: LITERATURE SURVEY - OUTCOME OF THE LITERATURE SURVEY
+% ------------------------------------------------------------------------------
+\begin{frame}{LITERATURE SURVEY}
+  \vspace{-2pt}
+  {\sffamily\bfseries\fontsize{11.5}{14}\selectfont - Outcome of the literature survey}
+  \vspace{10pt}
+
+  {\sffamily\fontsize{11}{16}\selectfont
+  \begin{itemize}
+    \itemsep10pt
+    \item \textbf{Regional Factor Calibration is Essential:} Reliable Bengaluru estimates require Indian baselines---specifically the \textbf{CEA Southern Regional Grid factor ($0.716\text{ kg CO}_2\text{e/kWh}$)} and \textbf{ARAI urban vehicle factors} across local transit modes (Walk/Cycle, Namma Metro, BMTC Bus, Auto, Two-Wheeler, Car, Cab).
+    \item \textbf{Non-Linear Urban Traffic Dynamics:} Stop-and-go congestion and vehicle ageing create non-linear emission spikes that static linear calculators miss, motivating an interaction-aware ML regression model.
+    \item \textbf{Hybrid Interpretability \& Actionability:} Pairing a \textbf{deterministic Tier-1 calculator} with a \textbf{Gradient Boosting ML estimator} (plus automatic fallback), an itemized \textbf{Carbon Receipt}, and a \textbf{What-If simulator} bridges awareness and behavioral change.
+  \end{itemize}}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 6: PROBLEM STATEMENT AND OBJECTIVES
+% ------------------------------------------------------------------------------
+\begin{frame}{PROBLEM STATEMENT AND OBJECTIVES}
+  \vspace{2pt}
+  \colorbox{bmslight}{%
+    \parbox{\dimexpr\textwidth-12pt\relax}{%
+      \vspace{4pt}
+      {\sffamily\fontsize{10.5}{14.5}\selectfont
+      \textbf{\color{bmsnavy}Problem Statement:} Urban commuters in Bengaluru lack a localized, transparent, and interactive system to quantify how daily transit modes, peak-hour traffic congestion, vehicle age, and shared household electricity drive their monthly carbon emissions---and how much $\text{CO}_2\text{e}$ can be saved by shifting modes.}
+      \vspace{4pt}
+    }%
+  }
+
+  \vspace{8pt}
+  {\sffamily\bfseries\fontsize{11}{14}\selectfont Specific, Measurable Objectives:}
+  \vspace{4pt}
+  {\sffamily\fontsize{10.3}{14.8}\selectfont
+  \begin{itemize}
+    \itemsep6pt
+    \item \textbf{Localized Emission Engine:} Estimate daily, monthly, and annual $\text{kg CO}_2\text{e}$ using CEA ($0.716\text{ kg/kWh}$) and ARAI factors with Bengaluru rush-hour congestion penalties (up to $+35\%$) and vehicle ageing ($+2\%/\text{yr}$, capped at $+30\%$).
+    \item \textbf{ML Regression with Safe Fallback:} Train and evaluate a \texttt{GradientBoostingRegressor} on 5,000 simulated Bengaluru commuter profiles (80/20 split, target $R^2 > 0.95$) with automatic fallback to the Tier-1 calculator.
+    \item \textbf{Receipt \& What-If Analysis:} Render a printable itemized \textbf{Carbon Receipt} and compute monthly/annual savings and trees saved across cleaner alternatives (Namma Metro, BMTC, Carpool, EV, Walk/Cycle).
+    \item \textbf{Secure Full-Stack Web App:} Provide strict input validation, 5 Bengaluru demo presets, and SQLite + \texttt{bcrypt} user authentication.
+  \end{itemize}}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 7: PROPOSED METHODOLOGY
+% ------------------------------------------------------------------------------
+\begin{frame}{PROPOSED METHODOLOGY}
+  \vspace{-4pt}
+  {\sffamily\bfseries\fontsize{10.5}{13}\selectfont System Architecture \& Pipeline Workflow:}
+  \vspace{4pt}
+
+  % TikZ Block Diagram
+  \begin{center}
+  \begin{tikzpicture}[
+    node distance=0.45cm,
+    box/.style={rectangle, rounded corners=4pt, draw=bmsnavy, thick, fill=bmslight,
+                text width=2.95cm, minimum height=1.35cm, align=center, font=\sffamily\fontsize{8}{10}\selectfont},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick, color=bmsblue}
+  ]
+    \node[box] (n1) {\textbf{\color{bmsnavy}1. Input \& Auth Layer}\\FastAPI + Login Portal\\Pydantic Validation\\5 BLR Demo Presets};
+    \node[box, right=of n1] (n2) {\textbf{\color{bmsnavy}2. Feature Pipeline}\\Per-Capita kWh\\Monthly Commute km\\Congestion Interaction};
+    \node[box, right=of n2] (n3) {\textbf{\color{bmsnavy}3. Dual Estimation}\\Tier-1 Factor Engine\\+ Gradient Boosting ML\\(Auto-Fallback Safe)};
+    \node[box, right=of n3] (n4) {\textbf{\color{bmsnavy}4. User Outputs}\\Itemized Carbon Receipt\\What-If Mode Simulator\\Benchmarks \& Tips};
+
+    \draw[arrow] (n1) -- (n2);
+    \draw[arrow] (n2) -- (n3);
+    \draw[arrow] (n3) -- (n4);
+  \end{tikzpicture}
+  \end{center}
+
+  \vspace{4pt}
+  {\sffamily\fontsize{10}{14}\selectfont
+  \begin{itemize}
+    \itemsep5pt
+    \item \textbf{Dataset \& Preprocessing (\texttt{dataset\_generator.py}, \texttt{ml\_engine.py}):} 5,000 synthetic Bengaluru commuter records preprocessed via \texttt{ColumnTransformer} (\texttt{StandardScaler} for 10 numeric/interaction features + \texttt{OneHotEncoder} for transit modes).
+    \item \textbf{ML Algorithm:} \texttt{GradientBoostingRegressor} (150 estimators, learning rate $= 0.08$, max depth $= 4$) trained on an 80/20 split; outputs 95\% confidence bands and top feature drivers.
+    \item \textbf{Transparent Tier-1 Baseline (\texttt{calculator.py}):} Computes exact component breakdowns and runs deterministic fallback seamlessly if ML artifacts are missing.
+  \end{itemize}}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 8: IMPLEMENTATION
+% ------------------------------------------------------------------------------
+\begin{frame}{IMPLEMENTATION}
+  \vspace{2pt}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      {\sffamily\bfseries\fontsize{10.5}{13}\selectfont Tools, Technologies \& Modules:}
+      \vspace{4pt}
+      {\sffamily\fontsize{9.4}{13.2}\selectfont
+      \begin{itemize}
+        \itemsep5pt
+        \item \textbf{Backend \& Validation:} Python 3.14, FastAPI, Uvicorn, Pydantic (\texttt{app.py}, \texttt{calculator.py}, \texttt{config.py}).
+        \item \textbf{ML \& Analytics:} Scikit-Learn, Pandas, NumPy, Joblib (\texttt{ml\_engine.py}, \texttt{evaluate\_model.py}).
+        \item \textbf{Frontend \& Companions:} Tailwind CSS, Chart.js, Lucide Icons (\texttt{index.html}, \texttt{app.js}), plus Streamlit (\texttt{streamlit\_app.py}) \& CLI (\texttt{cli.py}).
+        \item \textbf{Authentication (\texttt{auth.py}, \texttt{login.html}):} SQLite \texttt{users.db}, \texttt{bcrypt} password hashing, HMAC-SHA256 signed cookies, and quick viva demo login.
+        \item \textbf{Automated Testing (\texttt{tests/}):} Unit and HTTP API tests covering formulas, zero-division safety, ML fallback, and auth flow.
+      \end{itemize}}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \centering
+      \IfFileExists{ui_dashboard.png}{%
+        \includegraphics[width=\textwidth,height=2.35cm,keepaspectratio]{ui_dashboard.png}\\[4pt]
+      }{%
+        \begin{tikzpicture}
+          \draw[bmsnavy, dashed, thick, rounded corners=4pt, fill=bmslight] (0,0) rectangle (5.6,2.25);
+          \node[align=center, font=\sffamily\fontsize{8.5}{11}\selectfont, text=bmsdark] at (2.8,1.125)
+            {\textbf{App Screenshot 1}\\Activity Form, Breakdown Doughnut\\\& What-If Bar Chart (\texttt{127.0.0.1:8000})};
+        \end{tikzpicture}\\[6pt]
+      }
+      \IfFileExists{ui_receipt.png}{%
+        \includegraphics[width=\textwidth,height=2.35cm,keepaspectratio]{ui_receipt.png}%
+      }{%
+        \begin{tikzpicture}
+          \draw[bmsblue, dashed, thick, rounded corners=4pt, fill=bmslight] (0,0) rectangle (5.6,2.25);
+          \node[align=center, font=\sffamily\fontsize{8.5}{11}\selectfont, text=bmsdark] at (2.8,1.125)
+            {\textbf{App Screenshot 2}\\Printable Thermal ``Carbon Receipt''\\\& Login Portal (\texttt{/login})};
+        \end{tikzpicture}%
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 9: RESULT AND DISCUSSION
+% ------------------------------------------------------------------------------
+\begin{frame}{RESULT AND DISCUSSION}
+  \vspace{2pt}
+  \begin{columns}[T]
+    \begin{column}{0.51\textwidth}
+      {\sffamily\bfseries\fontsize{10}{13}\selectfont ML Evaluation (1,000 Holdout Test Samples):}
+      \vspace{3pt}
+      {\sffamily\fontsize{9.2}{12.5}\selectfont
+      \begin{itemize}
+        \itemsep2pt
+        \item \textbf{Regression:} $\mathbf{R^2 = 0.9874}$ ($98.74\%$), \textbf{MAE = $3.99\text{ kg CO}_2\text{e}$}, \textbf{RMSE = $8.19\text{ kg}$}, \textbf{MAPE = $4.26\%$}, $\pm 10\%$ Tolerance Acc.\ $= \mathbf{90.30\%}$.
+        \item \textbf{Tier Classification:} \textbf{Accuracy = $97.20\%$}, \textbf{Weighted Precision = $97.22\%$}, Macro F1 $= 96.65\%$.
+      \end{itemize}}
+
+      \vspace{4pt}
+      \renewcommand{\arraystretch}{1.22}
+      {\sffamily\fontsize{8.5}{10.5}\selectfont
+      \begin{tabular}{|l|c|c|c|c|}
+        \hline
+        \rowcolor{bmsnavy}
+        \color{white}\textbf{Footprint Tier} & \color{white}\textbf{Prec.} & \color{white}\textbf{Recall} & \color{white}\textbf{F1} & \color{white}\textbf{Supp.} \\
+        \hline
+        Low ($<60\text{ kg}$) & 98.7\% & 96.4\% & 0.975 & 388 \\
+        \rowcolor{bmsrowalt}
+        Moderate ($60\text{--}140$) & 96.4\% & 98.5\% & 0.974 & 461 \\
+        High ($140\text{--}240$) & 95.8\% & 94.8\% & 0.953 & 96 \\
+        \rowcolor{bmsrowalt}
+        Critical ($>240\text{ kg}$) & 96.4\% & 96.4\% & 0.964 & 55 \\
+        \hline
+      \end{tabular}}
+    \end{column}
+
+    \begin{column}{0.46\textwidth}
+      {\sffamily\bfseries\fontsize{10}{13}\selectfont Key Feature Drivers \& Demo Insights:}
+      \vspace{4pt}
+      {\sffamily\fontsize{9.2}{13}\selectfont
+      \begin{itemize}
+        \itemsep4pt
+        \item \textbf{Top ML Drivers:} Per-capita electricity ($43.97\%$), personal car ($16.51\%$), monthly commute km ($15.44\%$), cab ($13.85\%$), vehicle age ($4.61\%$).
+        \item \textbf{Demo Case (Whitefield IT Professional):}
+          \begin{itemize}
+            \itemsep2pt
+            \item $18\text{ km}$ solo car, $85\%$ rush hour, $6$-yr vehicle, $260\text{ kWh}$ split by 2 $\rightarrow$ \textbf{$299.53\text{ kg CO}_2\text{e/mo}$} ($172$ trees/yr to offset).
+            \item \textbf{What-If Namma Metro:} Drops commute emissions from $178.4\text{ kg}$ to \textbf{$14.3\text{ kg/mo}$} (\textbf{92.0\% reduction}, saving $164.1\text{ kg/mo}$).
+          \end{itemize}
+      \end{itemize}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 10: CONCLUSION
+% ------------------------------------------------------------------------------
+\begin{frame}{CONCLUSION}
+  \vspace{4pt}
+  {\sffamily\fontsize{10.5}{15}\selectfont
+  \begin{itemize}
+    \itemsep8pt
+    \item \textbf{Work Completed:} Designed and implemented an end-to-end Bengaluru Carbon Emission Tracker integrating a transparent Tier-1 factor engine, a \texttt{GradientBoostingRegressor} ML pipeline, a printable itemized \textbf{Carbon Receipt}, a \textbf{What-If simulator}, and a \texttt{bcrypt}/SQLite login system.
+    \item \textbf{Objectives Addressed:} Captured Bengaluru-specific BESCOM grid intensity ($0.716\text{ kg/kWh}$), peak congestion penalties, and vehicle ageing, achieving $R^2 = 98.74\%$ (MAE $= 3.99\text{ kg CO}_2\text{e}$) and $97.20\%$ footprint-tier accuracy with fail-safe deterministic fallback.
+    \item \textbf{Current Limitations:} ML training uses 5,000 simulated commuter profiles rather than real field survey diaries, and electricity uses an annual grid average rather than hourly solar-weighted factors.
+    \item \textbf{Future Enhancements:}
+      \begin{itemize}
+        \itemsep4pt
+        \item Incorporate real Bengaluru commuter survey data (e.g., DULT/campus surveys) and benchmark Random Forest, Gradient Boosting, and XGBoost.
+        \item Add BESCOM Rs.-bill-to-kWh conversion, EV car mode, rooftop solar toggles, and per-user monthly emission history tracking.
+      \end{itemize}
+  \end{itemize}}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 11: SDG MAPPING
+% ------------------------------------------------------------------------------
+\begin{frame}{SDG MAPPING}
+  \vspace{4pt}
+  \renewcommand{\arraystretch}{1.35}
+  {\sffamily\fontsize{9.8}{13.5}\selectfont
+  \begin{tabular}{@{}m{2.7cm} m{10.8cm}@{}}
+    \colorbox{sdg13}{\parbox[c][1.0cm][c]{2.4cm}{\centering\color{white}\bfseries SDG 13\\Climate Action}} &
+    \textbf{Direct Connection:} Enables Bengaluru commuters to quantify personal GHG emissions ($\text{kg CO}_2\text{e}$) from travel and home electricity and identifies actionable cuts measured in $\text{kg CO}_2\text{e}$ and trees saved. \\[6pt]
+
+    \colorbox{sdg11}{\parbox[c][1.0cm][c]{2.4cm}{\centering\color{white}\bfseries SDG 11\\Sustainable Cities}} &
+    \textbf{Direct Connection:} Quantifies emission reductions from shifting congested solo car/cab trips to \textbf{Namma Metro (BMRCL)}, \textbf{BMTC buses}, and walking/cycling across Bengaluru corridors. \\[6pt]
+
+    \colorbox{sdg12}{\parbox[c][1.0cm][c]{2.4cm}{\centering\color{white}\bfseries SDG 12\\Resp.\ Consumption}} &
+    \textbf{Direct Connection:} Makes hidden energy and fuel consumption visible via an itemized \textbf{Carbon Receipt}, encouraging carpooling, trip batching, and mindful household energy use. \\[6pt]
+
+    \colorbox{sdg7}{\parbox[c][1.0cm][c]{2.4cm}{\centering\color{bmsdark}\bfseries SDG 7\\Clean Energy}} &
+    \textbf{Direct Connection:} Identifies household electricity as a leading carbon driver ($43.97\%$ ML feature importance) and recommends BEE 5-star appliances, rooftop solar, and EV 2-wheelers. \\
+  \end{tabular}}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 12: REFERENCES (IEEE FORMAT)
+% ------------------------------------------------------------------------------
+\begin{frame}{REFERENCES (IEEE FORMAT)}
+  \vspace{4pt}
+  {\sffamily\fontsize{9.5}{13.5}\selectfont
+  \begin{itemize}
+    \itemsep6pt
+    \item[{[1]}] Central Electricity Authority (CEA), \textit{CO2 Baseline Database for the Indian Power Sector -- User Guide (Version 19.0)}, Ministry of Power, Government of India, New Delhi, India.
+    \item[{[2]}] Automotive Research Association of India (ARAI), \textit{Emission Factor Development for Indian Vehicles}, Air Quality Monitoring Project, Pune, India.
+    \item[{[3]}] Intergovernmental Panel on Climate Change (IPCC), \textit{2006 IPCC Guidelines for National Greenhouse Gas Inventories (Mobile Combustion \& Stationary Energy)}, Geneva, Switzerland.
+    \item[{[4]}] Bureau of Energy Efficiency (BEE) \& India GHG Program, \textit{Methodology for Scope 1 and Scope 2 Urban Transport and Electricity Accounting in India}, New Delhi, India.
+    \item[{[5]}] F. Pedregosa et al., ``Scikit-learn: Machine Learning in Python,'' \textit{Journal of Machine Learning Research}, vol. 12, pp. 2825--2830, 2011.
+    \item[{[6]}] S. Ram\'irez, \textit{FastAPI: Modern, Fast Web Framework for Building APIs with Python}. [Online]. Available: \url{https://fastapi.tiangolo.com/}
+    \item[{[7]}] United Nations, \textit{Transforming Our World: The 2030 Agenda for Sustainable Development (SDGs 7, 11, 12, and 13)}, UN Dept.\ of Economic and Social Affairs, 2015.
+  \end{itemize}}
+\end{frame}
+
+\end{document}

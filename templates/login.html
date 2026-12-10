@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | Bengaluru Carbon Emission Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Minimal Header -->
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <a href="/" class="flex items-center space-x-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center text-white shadow-sm">
+          <i data-lucide="leaf" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="text-base sm:text-lg font-bold text-slate-900 tracking-tight group-hover:text-emerald-700 transition">Bengaluru Carbon Tracker</span>
+          <p class="text-[11px] text-slate-500 hidden sm:block">Daily Mobility & Household Energy Estimator</p>
+        </div>
+      </a>
+
+      <a href="/" class="inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+        <span>Back to Calculator</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Centered Auth Card -->
+  <main class="flex-1 flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+
+      <!-- Left Branding Panel -->
+      <div class="md:col-span-5 bg-gradient-to-br from-emerald-900 via-slate-900 to-teal-950 text-white p-7 sm:p-8 flex flex-col justify-between">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-4">
+            Bengaluru Climate Prototype
+          </span>
+          <h1 class="text-2xl font-bold leading-snug">Track Your Daily Carbon Footprint</h1>
+          <p class="text-xs text-slate-300 mt-3 leading-relaxed">
+            Sign in to save your personalized Bengaluru commute profile, compare Namma Metro &amp; BMTC alternatives, and generate itemized Carbon Receipts.
+          </p>
+
+          <div class="mt-6 space-y-3 text-xs text-slate-300">
+            <div class="flex items-start space-x-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5"></i>
+              <span>CEA Southern Grid (BESCOM) &amp; ARAI vehicle emission factors</span>
+            </div>
+            <div class="flex items-start space-x-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5"></i>
+              <span>ML non-linear congestion &amp; vehicle ageing predictions</span>
+            </div>
+            <div class="flex items-start space-x-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5"></i>
+              <span>Instant What-If transit shift savings &amp; printable receipt</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo Credentials Box -->
+        <div class="mt-8 p-3.5 rounded-xl bg-white/10 border border-white/15">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-semibold text-emerald-300 uppercase tracking-wider">Quick Viva / Demo Account</span>
+            <button type="button" id="btn-fill-demo" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+              Auto-Fill
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-200 font-mono">Email: student@bengaluru.edu</p>
+          <p class="text-[11px] text-slate-200 font-mono">Pass : Bengaluru@2026</p>
+        </div>
+      </div>
+
+      <!-- Right Auth Forms Panel -->
+      <div class="md:col-span-7 p-7 sm:p-9">
+
+        <!-- Mode Toggle Tabs -->
+        <div class="flex p-1 bg-slate-100 rounded-xl mb-6">
+          <button type="button" id="tab-login" class="flex-1 py-2 text-xs font-semibold rounded-lg transition shadow-sm bg-white text-slate-900">
+            Sign In
+          </button>
+          <button type="button" id="tab-register" class="flex-1 py-2 text-xs font-semibold rounded-lg transition text-slate-600 hover:text-slate-900">
+            Create Account
+          </button>
+        </div>
+
+        <!-- Alert Message Box -->
+        <div id="auth-alert" class="hidden mb-5 p-3 rounded-xl text-xs flex items-start space-x-2.5 border">
+          <i id="auth-alert-icon" data-lucide="alert-circle" class="w-4 h-4 flex-shrink-0 mt-0.5"></i>
+          <span id="auth-alert-text" class="flex-1"></span>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="login-email" class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+              <input type="email" id="login-email" required autocomplete="email" placeholder="you@example.com"
+                     class="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+            </div>
+          </div>
+
+          <div>
+            <label for="login-password" class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+              <input type="password" id="login-password" required autocomplete="current-password" placeholder="Enter your password"
+                     class="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-10 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <button type="button" data-toggle-pw="login-password" class="pw-toggle absolute right-3 top-2.5 text-slate-400 hover:text-slate-600" aria-label="Toggle password visibility">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-login-submit" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center justify-center space-x-2">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span>Sign In to Tracker</span>
+          </button>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="register-form" class="space-y-4 hidden">
+          <div>
+            <label for="reg-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+            <div class="relative">
+              <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+              <input type="text" id="reg-name" required minlength="2" maxlength="80" autocomplete="name" placeholder="e.g. Sathvik R"
+                     class="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+            </div>
+          </div>
+
+          <div>
+            <label for="reg-email" class="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+              <input type="email" id="reg-email" required autocomplete="email" placeholder="you@example.com"
+                     class="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="reg-password" class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+              <div class="relative">
+                <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+                <input type="password" id="reg-password" required minlength="6" autocomplete="new-password" placeholder="Min 6 chars"
+                       class="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-9 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <button type="button" data-toggle-pw="reg-password" class="pw-toggle absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600" aria-label="Toggle password visibility">
+                  <i data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="reg-confirm" class="block text-xs font-semibold text-slate-700 mb-1">Confirm Password</label>
+              <div class="relative">
+                <i data-lucide="shield-check" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+                <input type="password" id="reg-confirm" required minlength="6" autocomplete="new-password" placeholder="Re-enter password"
+                       class="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-register-submit" class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition flex items-center justify-center space-x-2">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span>Create Student Account</span>
+          </button>
+        </form>
+
+        <!-- Guest Access Footer -->
+        <div class="mt-6 pt-5 border-t border-slate-100 text-center">
+          <a href="/" class="text-xs font-medium text-slate-500 hover:text-emerald-700 transition">
+            Or continue as Guest without signing in →
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) window.lucide.createIcons();
+
+      const tabLogin = document.getElementById("tab-login");
+      const tabRegister = document.getElementById("tab-register");
+      const loginForm = document.getElementById("login-form");
+      const registerForm = document.getElementById("register-form");
+      const alertBox = document.getElementById("auth-alert");
+      const alertText = document.getElementById("auth-alert-text");
+
+      function showAlert(message, type = "error") {
+        alertText.textContent = message;
+        alertBox.classList.remove("hidden", "bg-red-50", "border-red-200", "text-red-800", "bg-emerald-50", "border-emerald-200", "text-emerald-800");
+        if (type === "success") {
+          alertBox.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-800");
+        } else {
+          alertBox.classList.add("bg-red-50", "border-red-200", "text-red-800");
+        }
+      }
+
+      function hideAlert() {
+        alertBox.classList.add("hidden");
+      }
+
+      function switchTab(mode) {
+        hideAlert();
+        if (mode === "register") {
+          tabRegister.classList.add("bg-white", "text-slate-900", "shadow-sm");
+          tabRegister.classList.remove("text-slate-600");
+          tabLogin.classList.remove("bg-white", "text-slate-900", "shadow-sm");
+          tabLogin.classList.add("text-slate-600");
+          loginForm.classList.add("hidden");
+          registerForm.classList.remove("hidden");
+        } else {
+          tabLogin.classList.add("bg-white", "text-slate-900", "shadow-sm");
+          tabLogin.classList.remove("text-slate-600");
+          tabRegister.classList.remove("bg-white", "text-slate-900", "shadow-sm");
+          tabRegister.classList.add("text-slate-600");
+          registerForm.classList.add("hidden");
+          loginForm.classList.remove("hidden");
+        }
+      }
+
+      tabLogin.addEventListener("click", () => switchTab("login"));
+      tabRegister.addEventListener("click", () => switchTab("register"));
+
+      // Auto-select tab if loaded from /register or ?tab=register
+      const initialMode = "{{ initial_tab | default('login') }}";
+      if (initialMode === "register" || window.location.search.includes("tab=register")) {
+        switchTab("register");
+      }
+
+      // Show/Hide password toggles
+      document.querySelectorAll(".pw-toggle").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const input = document.getElementById(btn.getAttribute("data-toggle-pw"));
+          if (!input) return;
+          input.type = input.type === "password" ? "text" : "password";
+        });
+      });
+
+      // Demo quick-fill
+      document.getElementById("btn-fill-demo").addEventListener("click", () => {
+        switchTab("login");
+        document.getElementById("login-email").value = "student@bengaluru.edu";
+        document.getElementById("login-password").value = "Bengaluru@2026";
+        showAlert("Demo credentials filled. Click 'Sign In to Tracker' to continue.", "success");
+      });
+
+      // Login submission
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        hideAlert();
+
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
+        const submitBtn = document.getElementById("btn-login-submit");
+
+        submitBtn.disabled = true;
+        try {
+          const res = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.detail || "Invalid email or password.");
+          }
+          showAlert(`Welcome back, ${data.user.full_name}! Redirecting...`, "success");
+          setTimeout(() => { window.location.href = "/"; }, 500);
+        } catch (err) {
+          showAlert(err.message);
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      // Register submission
+      registerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        hideAlert();
+
+        const full_name = document.getElementById("reg-name").value.trim();
+        const email = document.getElementById("reg-email").value.trim();
+        const password = document.getElementById("reg-password").value;
+        const confirm = document.getElementById("reg-confirm").value;
+
+        if (password !== confirm) {
+          showAlert("Passwords do not match.");
+          return;
+        }
+
+        const submitBtn = document.getElementById("btn-register-submit");
+        submitBtn.disabled = true;
+        try {
+          const res = await fetch("/api/auth/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ full_name, email, password }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.detail || "Registration failed.");
+          }
+          showAlert(`Account created for ${data.user.full_name}! Redirecting...`, "success");
+          setTimeout(() => { window.location.href = "/"; }, 600);
+        } catch (err) {
+          showAlert(err.message);
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

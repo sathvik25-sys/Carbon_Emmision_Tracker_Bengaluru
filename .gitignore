@@ -40,3 +40,7 @@ env/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local auth database & session signing key
+data/*.db
+data/.secret_key
