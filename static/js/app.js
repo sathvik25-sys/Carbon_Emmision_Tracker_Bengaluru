@@ -10,6 +10,20 @@ document.addEventListener("DOMContentLoaded", () => {
     window.lucide.createIcons();
   }
 
+  const btnLogout = document.getElementById("btn-logout");
+  if (btnLogout) {
+    btnLogout.addEventListener("click", async () => {
+      try {
+        await fetch("/api/auth/logout", {
+          method: "POST",
+          credentials: "same-origin",
+        });
+      } finally {
+        window.location.href = "/login";
+      }
+    });
+  }
+
   // State
   let configData = null;
   let presetsData = null;
@@ -630,18 +644,6 @@ document.addEventListener("DOMContentLoaded", () => {
     btnReset.addEventListener("click", () => {
       loadPreset("twowheeler_rider");
     });
-
-    // Logout button (if authenticated)
-    const btnLogout = document.getElementById("btn-logout");
-    if (btnLogout) {
-      btnLogout.addEventListener("click", async () => {
-        try {
-          await fetch("/api/auth/logout", { method: "POST" });
-        } finally {
-          window.location.href = "/login";
-        }
-      });
-    }
   }
 
   // Load a demo preset

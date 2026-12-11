@@ -137,7 +137,15 @@ async def api_login(payload: LoginPayload, response: Response) -> Dict[str, Any]
 @app.post("/api/auth/logout", response_class=JSONResponse)
 async def api_logout(response: Response) -> Dict[str, Any]:
     """Clears the active session cookie."""
-    response.delete_cookie(key=SESSION_COOKIE_NAME, path="/")
+    response.set_cookie(
+        key=SESSION_COOKIE_NAME,
+        value="",
+        max_age=0,
+        expires=0,
+        httponly=True,
+        samesite="lax",
+        path="/",
+    )
     return {"status": "success"}
 
 
